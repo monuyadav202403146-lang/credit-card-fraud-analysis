@@ -130,6 +130,11 @@ LIMIT 20;
 ```
 
 ## Power BI Dashboard
+## Dashboard
+The dashboard gives a quick visual summary of fraud across 10,000 credit card transactions from January to December 2025. At the top, KPI cards show the total transaction count, total amount, fraud count, fraud rate, fraud amount, and the accuracy of the rule-based risk score. Below them, charts break fraud down by transaction type, merchant category and hour of day, so it is easy to see where and when fraud happens most often.
+
+The dashboard also compares international and domestic transactions, and new and known devices, which turn out to be the strongest warning signs. A risk-level chart shows how well the High, Medium and Low scores match actual fraud. City-wise fraud and customer profile sections (occupation and account type) show which locations and customer groups are more exposed.
+
 <img width="1591" height="815" alt="image" src="https://github.com/user-attachments/assets/b4d8a78b-60f0-4d52-9fd8-465be091ba89" />
 <img width="1591" height="772" alt="image" src="https://github.com/user-attachments/assets/4dcbfc1e-1206-4a09-a65d-3752980bc034" />
 <img width="1306" height="941" alt="image" src="https://github.com/user-attachments/assets/322e4dc3-b1c1-4e3f-acfa-72e4ef2e43e1" />
