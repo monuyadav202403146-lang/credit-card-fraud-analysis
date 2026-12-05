@@ -130,8 +130,10 @@ LIMIT 20;
 ```
 
 ## Power BI Dashboard
-<a href="">Open the full dashboard (PDF)</a>
- 
+<img width="1591" height="815" alt="image" src="https://github.com/user-attachments/assets/b4d8a78b-60f0-4d52-9fd8-465be091ba89" />
+<img width="1591" height="772" alt="image" src="https://github.com/user-attachments/assets/4dcbfc1e-1206-4a09-a65d-3752980bc034" />
+<img width="1306" height="941" alt="image" src="https://github.com/user-attachments/assets/322e4dc3-b1c1-4e3f-acfa-72e4ef2e43e1" />
+
 ## UPDATE REPORT
 | Date | Update |
 |---|---|
@@ -144,5 +146,5 @@ LIMIT 20;
 - Power BI
 - Excel
  
-*(Edit this list if you also used Python, Pandas, etc.)*
+
  
