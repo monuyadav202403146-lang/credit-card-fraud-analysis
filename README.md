@@ -35,41 +35,100 @@ The project uses four main tables (also bundled in `Fraud_Transactions_Dataset.x
 Add your queries here. Suggested sections:
  
 ```sql
--- 1. Overall KPIs
+- Q1: Overall KPIs
 SELECT COUNT(*) AS total_txns,
-       SUM(amount) AS total_amount,
+       ROUND(SUM(amount), 0) AS total_amount,
        SUM(is_fraud) AS fraud_txns,
-       ROUND(100 * SUM(is_fraud) / COUNT(*), 2) AS fraud_rate_pct
-FROM transactions_enriched;
- 
--- 2. Fraud rate by transaction type
+       ROUND(100.0 * SUM(is_fraud) / COUNT(*), 2) AS fraud_rate_pct,
+       ROUND(SUM(CASE WHEN is_fraud = 1 THEN amount END), 0) AS fraud_amount
+FROM transactions;
+
+-- Q2: Fraud by transaction type
 SELECT txn_type, COUNT(*) AS txns, SUM(is_fraud) AS fraud,
-       ROUND(100 * SUM(is_fraud) / COUNT(*), 2) AS fraud_rate_pct
-FROM transactions_enriched
+       ROUND(100.0 * SUM(is_fraud) / COUNT(*), 2) AS fraud_rate_pct
+FROM transactions
 GROUP BY txn_type
 ORDER BY fraud_rate_pct DESC;
- 
--- 3. Monthly fraud trend
-SELECT DATE_FORMAT(txn_datetime, '%Y-%m') AS month,
-       COUNT(*) AS txns, SUM(is_fraud) AS fraud
-FROM transactions_enriched
+
+-- Q3: Fraud by hour of day
+SELECT txn_hour, COUNT(*) AS txns, SUM(is_fraud) AS fraud,
+       ROUND(100.0 * SUM(is_fraud) / COUNT(*), 2) AS fraud_rate_pct
+FROM transactions
+GROUP BY txn_hour
+ORDER BY txn_hour;
+
+-- Q4: Fraud by customer home city
+SELECT c.home_city AS city,
+       COUNT(*) AS txns,
+       SUM(t.is_fraud) AS fraud,
+       ROUND(100.0 * SUM(t.is_fraud) / COUNT(*), 2) AS fraud_rate_pct
+FROM transactions t
+JOIN customers c ON t.customer_id = c.customer_id
+GROUP BY c.home_city
+ORDER BY fraud DESC;
+
+-- Q5: Monthly trend
+SELECT SUBSTR(txn_datetime, 1, 7) AS month,
+       COUNT(*) AS txns,
+       SUM(is_fraud) AS fraud,
+       ROUND(100.0 * SUM(is_fraud) / COUNT(*), 2) AS fraud_rate_pct
+FROM transactions
 GROUP BY month
 ORDER BY month;
+
+-- Q6: Fraud by merchant category
+SELECT merchant_category, COUNT(*) AS txns, SUM(is_fraud) AS fraud,
+       ROUND(100.0 * SUM(is_fraud) / COUNT(*), 2) AS fraud_rate_pct
+FROM transactions
+GROUP BY merchant_category
+ORDER BY fraud_rate_pct DESC;
+
+-- Q7: Top 10 customers by fraud transactions
+SELECT c.customer_id, c.home_city, c.occupation,
+       COUNT(*) AS fraud_txns,
+       ROUND(SUM(t.amount), 0) AS fraud_amount
+FROM transactions t
+JOIN customers c ON c.customer_id = t.customer_id
+WHERE t.is_fraud = 1
+GROUP BY c.customer_id, c.home_city, c.occupation
+ORDER BY fraud_txns DESC, fraud_amount DESC
+LIMIT 10;
+
+-- Q8: Risk level vs actual fraud (how accurate is the scoring?)
+SELECT risk_level,
+       COUNT(*) AS txns,
+       SUM(is_fraud) AS actual_fraud,
+       ROUND(100.0 * SUM(is_fraud) / COUNT(*), 2) AS fraud_rate_pct
+FROM v_txn_risk
+GROUP BY risk_level
+ORDER BY fraud_rate_pct DESC;
+
+-- Q9: Fraud rate by age band
+SELECT CASE WHEN c.age < 25 THEN '18-24'
+            WHEN c.age < 40 THEN '25-39'
+            WHEN c.age < 60 THEN '40-59'
+            ELSE '60+' END AS age_band,
+       COUNT(*) AS txns,
+       SUM(t.is_fraud) AS fraud,
+       ROUND(100.0 * SUM(t.is_fraud) / COUNT(*), 2) AS fraud_rate_pct
+FROM transactions t
+JOIN customers c ON t.customer_id = c.customer_id
+GROUP BY age_band
+ORDER BY age_band;
+
+-- Q10: Same customer, same day, 2+ transactions (rapid-fire pattern)
+SELECT customer_id,
+       DATE(txn_datetime) AS day,
+       COUNT(*) AS txns_in_day,
+       SUM(is_fraud) AS fraud,
+       CASE WHEN SUM(is_fraud) >= 1 THEN 'Fraud' ELSE 'No Fraud' END AS fraud_status
+FROM transactions
+GROUP BY customer_id, DATE(txn_datetime)
+HAVING COUNT(*) >= 2
+ORDER BY txns_in_day DESC, fraud DESC
+LIMIT 20;
 ```
- 
-## Key Metrics
-| Metric | Value |
-|---|---|
-| Total Transactions | 10,000 |
-| Total Amount | ₹2,33,57,793 |
-| Fraud Transactions | 199 |
-| Fraud Rate | 1.99% |
-| Fraud Amount | ₹54,92,844 |
-| High Risk Transactions | 57 |
-| Medium Risk Transactions | 140 |
-| Rule Precision | 74.6% |
-| Rule Recall | 73.9% |
- 
+
 ## Power BI Dashboard
 The Power BI dashboard provides a visual representation of the data, showcasing various metrics and trends. Key components of the dashboard include:
  
