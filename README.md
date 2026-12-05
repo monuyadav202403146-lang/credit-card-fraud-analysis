@@ -130,27 +130,7 @@ LIMIT 20;
 ```
 
 ## Power BI Dashboard
-The Power BI dashboard provides a visual representation of the data, showcasing various metrics and trends. Key components of the dashboard include:
- 
-- **Fraud Metrics:** Total transactions, total amount, fraud count, fraud rate and fraud amount.
-- **Transaction Breakdown:** Fraud rate by transaction type (Online, Transfer, ATM, UPI, POS) and device type.
-- **Merchant Insights:** Fraud rate by merchant category (e.g. Crypto/Forex, Jewelry, Gambling).
-- **Customer Demographics:** Breakdown by occupation, account type, age group and credit score band.
-- **Geographical Insights:** Fraud concentration by city and country, including international transactions.
-- **Time Analysis:** Monthly trend and fraud rate by hour of day.
-- **Risk Scoring:** Distribution of Low / Medium / High risk transactions and rule performance (precision and recall).
- 
-## Key Insights
-- **International transactions are the biggest red flag:** 23.9% fraud rate vs 1.2% for domestic transactions.
-- **New devices are high risk:** 20.1% of transactions from a new device were fraud vs 0.8% from known devices.
-- **Online and Transfer are riskiest channels:** 4.6% and 4.2% fraud rate. POS is the safest at 0.2%.
-- **Risky merchant categories:** Crypto/Forex (14.5%), Jewelry (12.4%) and Gambling (7.4%).
-- **Late-night activity:** Fraud rate peaks between 1 AM and 5 AM (up to 25% at 4 AM).
-- **Geography:** Mumbai has the highest number of fraud cases (38) in absolute terms, while overseas cities such as London (17), Dubai (13) and New York (12) show much higher fraud rates per transaction.
-- **Fraud is steady through the year:** 13–20 cases every month, with no major seasonal spike.
-- **Risk rules perform well:** About 74.6% precision and 73.9% recall.
- 
-*Percentages are calculated from `transactions_enriched.csv`.*
+
  
 ## UPDATE REPORT
 | Date | Update |
