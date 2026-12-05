@@ -130,7 +130,7 @@ LIMIT 20;
 ```
 
 ## Power BI Dashboard
-
+<a href="dashboard/Fraud_Transaction_Dashboard.pdf">Open the full dashboard (PDF)</a>
  
 ## UPDATE REPORT
 | Date | Update |
