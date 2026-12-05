@@ -29,7 +29,7 @@ The project uses four main tables (also bundled in `Fraud_Transactions_Dataset.x
 | `monthly_trend` | Transactions and fraud count per month | 12 months |
 | `geo_summary` | Transactions and fraud count per city / country | 12 cities |
 
- - <a href="https://github.com/monuyadav202403146-lang/credit-card-fraud-analysis/blob/main/Fraud_Transactions_Dataset.xlsx">Dataset</a>
+ - <a href="<a href="data/Fraud_Transactions_Dataset.xlsx">Dataset</a>">Dataset</a>
  
 ## SQL Queries Used
 Add your queries here. Suggested sections:
